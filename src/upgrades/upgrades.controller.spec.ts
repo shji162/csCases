@@ -1,0 +1,20 @@
+import { Test, TestingModule } from '@nestjs/testing';
+import { UpgradesController } from './upgrades.controller';
+import { UpgradesService } from './upgrades.service';
+
+describe('UpgradesController', () => {
+  let controller: UpgradesController;
+
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      controllers: [UpgradesController],
+      providers: [UpgradesService],
+    }).compile();
+
+    controller = module.get<UpgradesController>(UpgradesController);
+  });
+
+  it('should be defined', () => {
+    expect(controller).toBeDefined();
+  });
+});
